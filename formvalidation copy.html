@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f9fc;
+      margin: 0; 
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .reg-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,145,182,0.08);
+      padding: 36px 32px;
+      max-width: 350px;
+      width: 100%;
+    }
+    .reg-container h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #333;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1.5px solid #c3eafe;
+      font-size: 1em;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus {
+      border-color: #00bcd4;
+      outline: none;
+    }
+    .valid-indicator {
+      font-size: 0.93em;
+      margin-top: 3px;
+    }
+    .valid { color: #13ad50; }
+    .invalid { color: #df3558; }
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px;
+      font-size: 1.03em;
+      border-radius: 5px;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    button[type="submit"].active {
+      opacity: 1;
+      background: #01b751;
+    }
+    button[type="submit"]:disabled {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <form class="reg-container">
+    <h2>Register</h2>
+    <div class="input-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+    </div>
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+    </div>
+    <div class="input-group">
+      <label for="password">Create Password</label>
+      <input type="password" id="password" required>
+      <div id="passCriteria">
+        <span id="c1" class="valid-indicator invalid">• 8+ chars</span><br>
+        <span id="c2" class="valid-indicator invalid">• 1 uppercase</span><br>
+        <span id="c3" class="valid-indicator invalid">• 1 lowercase</span><br>
+        <span id="c4" class="valid-indicator invalid">• 1 special char</span>
+      </div>
+    </div>
+    <button type="submit" id="submitBtn" >Register</button>
+  </form>
+  <script>
+    const password = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+    const c1 = document.getElementById("c1");
+    const c2 = document.getElementById("c2");
+    const c3 = document.getElementById("c3");
+    const c4 = document.getElementById("c4");
+
+    function validatePassword(pass) {
+      let length = pass.length >= 8;
+      let upper = /[A-Z]/.test(pass);
+      let lower = /[a-z]/.test(pass);
+      let special = /[!@#\$%\^&*\(\)_\+\-\=\[\]\{\};':"\\|,.<>\/?]/.test(pass);
+      c1.className = "valid-indicator " + (length ? "valid" : "invalid");
+      c2.className = "valid-indicator " + (upper ? "valid" : "invalid");
+      c3.className = "valid-indicator " + (lower ? "valid" : "invalid");
+      c4.className = "valid-indicator " + (special ? "valid" : "invalid");
+      return length && upper && lower && special;
+    }
+
+    password.addEventListener('input', function() {
+      if (validatePassword(password.value)) {
+        submitBtn.disabled = false;
+        submitBtn.classList.add("active");
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>
